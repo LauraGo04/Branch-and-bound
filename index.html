@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Branch-and-Bound Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Branch-and-Bound Explorer</h1>
+    <p>Step through the algorithm on an integer program and click any node to inspect it.</p>
+  </header>
+
+  <main>
+    <aside>
+      <section class="card">
+        <h2>1. Problem formulation</h2>
+        <div id="problem"></div>
+      </section>
+
+      <section class="card">
+        <h2>2. LP relaxation</h2>
+        <div id="relaxation"></div>
+      </section>
+
+      <section class="card">
+        <h2>Controls</h2>
+        <div class="row">
+          <label>Node selection
+            <select id="strategy">
+              <option value="best">Best bound first</option>
+              <option value="dfs">Depth first</option>
+              <option value="bfs">Breadth first</option>
+            </select>
+          </label>
+          <label>Branch on
+            <select id="branchRule">
+              <option value="fractional">Most fractional variable</option>
+              <option value="lowest">Lowest index</option>
+            </select>
+          </label>
+        </div>
+        <div class="buttons">
+          <button id="stepBtn" class="primary">Step ▶</button>
+          <button id="playBtn">Auto-play</button>
+          <button id="allBtn">Run to end</button>
+          <button id="resetBtn">Reset</button>
+        </div>
+        <label class="speed">Speed
+          <input type="range" id="speed" min="1" max="10" value="5">
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>5. Results</h2>
+        <div id="results"></div>
+      </section>
+    </aside>
+
+    <div class="right">
+      <section class="card">
+        <h2>4. Search tree <small>(click a node to inspect it)</small></h2>
+        <div class="legend" id="legend"></div>
+        <div id="treeWrap"><svg id="tree"></svg></div>
+      </section>
+
+      <div class="two">
+        <section class="card">
+          <h2>Feasible region</h2>
+          <svg id="region" viewBox="0 0 420 370"></svg>
+          <div class="note" id="regionNote"></div>
+        </section>
+
+        <section class="card">
+          <h2>Node inspector</h2>
+          <div id="detail"><p class="muted">Click a node in the tree.</p></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>Algorithm log</h2>
+        <div id="log"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="bb.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
